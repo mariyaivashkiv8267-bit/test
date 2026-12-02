@@ -1,0 +1,26 @@
+{
+  "version": "2.21.2-mod1.30b",
+  "date": "2026-12-02",
+  "files": {
+    "aarch64-3.10": {
+      "file": "awg-manager_2.21.2-mod1.30b_aarch64-3.10-kn.ipk",
+      "sha256": "f4a6feb0abe74c63ec127f5dac07e2a01b5e10b636873f9f5362e4d1167a1199"
+    },
+    "mipsel-3.4": {
+      "file": "awg-manager_2.21.2-mod1.30b_mipsel-3.4-kn.ipk",
+      "sha256": "5b8d5726e2dd57f3d84bbd8110397c0a93c148284dd8791a7815396414c5f50e"
+    },
+    "mips-3.4": {
+      "file": "awg-manager_2.21.2-mod1.30b_mips-3.4-kn.ipk",
+      "sha256": "1acb6452b3d345404e8c24215beba844f3da1042df61df64495a3b53d4710beb"
+    },
+    "aarch64-3.10.lite": {
+      "file": "awg-manager_2.21.2-mod1.30b.lite_aarch64-3.10-kn.ipk",
+      "sha256": "217366348f0aeb1b2300cc01999cfc646c194e1c8663972d84c57ee75a40a620"
+    },
+    "mipsel-3.4.lite": {
+      "file": "awg-manager_2.21.2-mod1.30b.lite_mipsel-3.4-kn.ipk",
+      "sha256": "b66183f187a0c44cd5240146585b9f65812f00dc91300fe552ce608d72ebb7d8"
+    }
+  }
+}
