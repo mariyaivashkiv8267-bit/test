@@ -8,7 +8,7 @@
 - Документация: https://awgm.hoaxisr.ru/install/
 - Сообщество: [@awgmanager](https://t.me/awgmanager)
 
-Основа: AWG Manager 2.21.4. Версия сборки — **mod 1.55b** (`2.21.4-mod1.55b`), бета.
+Основа: AWG Manager 2.21.4. Версия сборки — **mod 1.56b** (`2.21.4-mod1.56b`), бета.
 
 **Чем отличается от официальной версии:**
 
@@ -270,11 +270,11 @@
 
 | Архитектура | Роутеры | Файл | SHA256 |
 |---|---|---|---|
-| `aarch64-3.10` | Peak, Ultra, Giga (KN-1012), Hopper и др. | `awg-manager_2.21.4-mod1.55b_aarch64-3.10-kn.ipk` | `fe548ec20c3214670cfb26b317415d5f9fa4b38029f1f5f33d788fdd65a14078` |
-| `mipsel-3.4` | Giga, Viva, Extra, City и др. (MT7621/MT7628) | `awg-manager_2.21.4-mod1.55b_mipsel-3.4-kn.ipk` | `45e44f0990f66b899ba15bb79fb8968daf82520982e8d9e20f05b08f353f4fa7` |
-| `mips-3.4` | модели на big-endian MIPS | `awg-manager_2.21.4-mod1.55b_mips-3.4-kn.ipk` | `4ec7e363c719f71dad6df952e245cad48bb1f90432248b59d8e60681d272ee96` |
-| `aarch64-3.10` **lite** | aarch64 с маленьким накопителем | `awg-manager_2.21.4-mod1.55b.lite_aarch64-3.10-kn.ipk` | `c306ae712d7c21fdd5083153aff27106192cbe72120924da26857fa9db0a5db4` |
-| `mipsel-3.4` **lite** | mipsel с маленьким накопителем | `awg-manager_2.21.4-mod1.55b.lite_mipsel-3.4-kn.ipk` | `2744f8bfec2c8f63cb35793233ab2f82e52ff2d567f6068012ee784f1bd9f22b` |
+| `aarch64-3.10` | Peak, Ultra, Giga (KN-1012), Hopper и др. | `awg-manager_2.21.4-mod1.56b_aarch64-3.10-kn.ipk` | `36e6921eff206436858eb154c8a44b65ea67c76ee0f089acf45b86f58e4e7873` |
+| `mipsel-3.4` | Giga, Viva, Extra, City и др. (MT7621/MT7628) | `awg-manager_2.21.4-mod1.56b_mipsel-3.4-kn.ipk` | `32f1a2dc8a585cb664cc119b5fadc282a67f6fb991a1cf24739232772c3f6d10` |
+| `mips-3.4` | модели на big-endian MIPS | `awg-manager_2.21.4-mod1.56b_mips-3.4-kn.ipk` | `0920b1b61910e9f5edcc086e9d516fa4237e9833888e3ccbb90a790b6d14cae8` |
+| `aarch64-3.10` **lite** | aarch64 с маленьким накопителем | `awg-manager_2.21.4-mod1.56b.lite_aarch64-3.10-kn.ipk` | `2b7de6c53550bfe6b0631505b7f2d1b4b5b40d957a68cfbfe55a2ff956f30529` |
+| `mipsel-3.4` **lite** | mipsel с маленьким накопителем | `awg-manager_2.21.4-mod1.56b.lite_mipsel-3.4-kn.ipk` | `1051982e1401c887730308a99382b4cde5c19bae7b1573db9366cc48f2cea692` |
 
 Узнать архитектуру роутера:
 
@@ -291,7 +291,7 @@ opkg print-architecture
 Нужен Keenetic с Entware и компонентом WireGuard. Команда выполняется по SSH в Entware и сама определяет архитектуру:
 
 ```sh
-opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.55b_${A}-kn.ipk" && opkg install /opt/tmp/awgm.ipk
+opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.56b_${A}-kn.ipk" && opkg install /opt/tmp/awgm.ipk
 ```
 
 После установки панель доступна по адресу роутера на порту 2222, например `http://192.168.1.1:2222`.
@@ -301,7 +301,7 @@ opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarc
 Перед обновлением сделайте бэкап в панели. Туннели и настройки сохраняются.
 
 ```sh
-A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.55b_${A}-kn.ipk" && sha256sum /opt/tmp/awgm.ipk && opkg install /opt/tmp/awgm.ipk
+A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.56b_${A}-kn.ipk" && sha256sum /opt/tmp/awgm.ipk && opkg install /opt/tmp/awgm.ipk
 ```
 
 Сверьте SHA256 с таблицей. В выводе opkg должна быть строка `Upgrading awg-manager ... Tunnels will continue running during upgrade`.
@@ -315,24 +315,24 @@ A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case 
 Файл скачивается в оперативку (`/tmp`), чтобы не занимать накопитель. Команда сама определяет архитектуру (aarch64 или mipsel):
 
 ```sh
-A=$(opkg print-architecture | grep -oE "aarch64|mipsel" | head -n 1); case "$A" in aarch64) F=awg-manager_2.21.4-mod1.55b.lite_aarch64-3.10-kn.ipk ;; mipsel) F=awg-manager_2.21.4-mod1.55b.lite_mipsel-3.4-kn.ipk ;; *) echo "No lite build for this architecture"; false ;; esac && curl -fL -o /tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/$F" && sha256sum /tmp/awgm.ipk && opkg install --tmp-dir /tmp /tmp/awgm.ipk; rm -f /tmp/awgm.ipk
+A=$(opkg print-architecture | grep -oE "aarch64|mipsel" | head -n 1); case "$A" in aarch64) F=awg-manager_2.21.4-mod1.56b.lite_aarch64-3.10-kn.ipk ;; mipsel) F=awg-manager_2.21.4-mod1.56b.lite_mipsel-3.4-kn.ipk ;; *) echo "No lite build for this architecture"; false ;; esac && curl -fL -o /tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/$F" && sha256sum /tmp/awgm.ipk && opkg install --tmp-dir /tmp /tmp/awgm.ipk; rm -f /tmp/awgm.ipk
 ```
 
 Или короткой командой для своей архитектуры — её удобнее вставлять в терминал:
 
 ```sh
 # aarch64 (Ultra, Peak, Giga KN-1012…)
-cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.55b.lite_aarch64-3.10-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
+cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.56b.lite_aarch64-3.10-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
 ```
 
 ```sh
 # mipsel (Giga KN-1010, Viva, Extra…)
-cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.55b.lite_mipsel-3.4-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
+cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.56b.lite_mipsel-3.4-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
 ```
 
 > Копируйте команды со страницы README, а не из окна терминала: в терминале длинная строка уже разбита переносами, и вставленная обратно команда ломается (появляется приглашение `>` — нажмите Ctrl+C).
 
-Lite-версия (`2.21.4-mod1.55b.lite`) ставится поверх официальной и поверх обычной mod 1.55b как обновление. Про `Not downgrading` — см. раздел выше.
+Lite-версия (`2.21.4-mod1.56b.lite`) ставится поверх официальной и поверх обычной mod 1.56b как обновление. Про `Not downgrading` — см. раздел выше.
 
 ## Удаление
 
