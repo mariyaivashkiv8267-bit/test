@@ -8,7 +8,7 @@
 - Документация: https://awgm.hoaxisr.ru/install/
 - Сообщество: [@awgmanager](https://t.me/awgmanager)
 
-Основа: AWG Manager 2.21.4. Версия сборки — **mod 1.56b** (`2.21.4-mod1.56b`), бета.
+Основа: AWG Manager 2.21.4. Версия сборки — **mod 1.60b** (`2.21.4-mod1.60b`), бета.
 
 **Чем отличается от официальной версии:**
 
@@ -16,7 +16,7 @@
 - watchdog туннелей AmneziaWG: несколько целей, проверки HTTP / ICMP / TCP / Telegram, переподключение и выключение-включение туннеля при отсутствии связи;
 - проверка доступности (Telegram, сайт, IP) и автопереключение туннелей в маршрутах NDMS, блокировка, если все туннели недоступны;
 - встроенный Mozilla VPN: несколько подключений из разных стран, интерфейс для маршрутов роутера, вкладка на странице «Туннели», выход до Mozilla напрямую или через любой туннель роутера;
-- туннели Psiphon (aarch64 и mipsel): своя страна выхода, путь через WARP-MASQUE, AWG-туннель или напрямую — вкладка «MASQUE · Psiphon» в «Туннелях»;
+- туннели Psiphon (только Ultra / aarch64): своя страна выхода, путь через WARP-MASQUE, AWG-туннель или напрямую — вкладка «MASQUE · Psiphon» в «Туннелях»;
 - плейлисты IPTV (M3U): ссылка на плейлист превращается в правило маршрута, панель сама находит серверы видео и обновляет правило, когда провайдер их меняет;
 - устройства на маршрутах: на карточке правила NDMS видно, какие устройства сейчас по нему ходят и не идёт ли их трафик мимо туннеля;
 - проверка Telegram по MTProto в «WARP Сканере»;
@@ -238,13 +238,13 @@
 
 **Как устроена вкладка.** Сверху — карточки туннелей WARP под автопилотом и WARP-MASQUE: пинг, скорость Telegram, процент успешных проверок, число замен, лента последних проверок (зелёный — норма, жёлтый — медленно или была замена, красный — сбой). Клик по карточке открывает «Автопилот» или «MASQUE». Ниже вкладки: «Скан узлов», «Автопилот», «MASQUE», «Подбор маскировки» (find-junk), «Журнал» подмен.
 
-### 9. MASQUE · Psiphon: туннели Psiphon (aarch64 и mipsel) и транспорт WARP-MASQUE (aarch64)
+### 9. MASQUE · Psiphon: туннели Psiphon и транспорт WARP-MASQUE (только Ultra / aarch64)
 
-«Туннели» → вкладка **MASQUE · Psiphon** (на Giga и других mipsel — **Psiphon**).
+«Туннели» → вкладка **MASQUE · Psiphon**. На mipsel (Giga и др.) Psiphon нет: клиенту не хватает оперативной памяти.
 
-**Туннели Psiphon.** «+ Туннель Psiphon» — страна выхода (DE, NL, US…) и **«Через»**: WARP-MASQUE, любой AWG-туннель роутера (например WARP HEL) или напрямую. У каждого туннеля свой процесс клиента, SOCKS5 на 127.0.0.1:10870+N и интерфейс роутера ProxyN с именем туннеля — его можно выбрать в «Маршрутизация» → NDMS и «выходом до Mozilla». Переключатель на карточке включает туннель (при первом включении скачивается клиент). В настройках (✎ «Изменить»): страна, «через», **«Если транспорт упал»** — ждать или пока идти напрямую, автопилот (проверка раз в минуту, 5 минут без связи — перезапуск), проверка Telegram (раз в 10 минут), имя, журнал. До 4 туннелей на aarch64, до 2 на mipsel.
+**Туннели Psiphon.** «+ Туннель Psiphon» — страна выхода (DE, NL, US…) и **«Через»**: WARP-MASQUE, любой AWG-туннель роутера (например WARP HEL) или напрямую. У каждого туннеля свой процесс клиента, SOCKS5 на 127.0.0.1:10870+N и интерфейс роутера ProxyN с именем туннеля — его можно выбрать в «Маршрутизация» → NDMS и «выходом до Mozilla». Переключатель на карточке включает туннель (при первом включении скачивается клиент). В настройках (✎ «Изменить»): страна, «через», **«Если транспорт упал»** — ждать или пока идти напрямую, автопилот (проверка раз в минуту, 5 минут без связи — перезапуск), проверка Telegram (раз в 10 минут), имя, журнал. До 4 туннелей.
 
-Клиент Psiphon ([psiphon-tunnel-core](https://github.com/CluvexStudio/psiphon-tunnel-core/tree/shirokhorshid), GPL-3.0, ветка shirokhorshid, коммит 83aa73b; ConsoleClient, Go 1.26, сжат UPX) в пакет не входит: панель скачивает его из репозитория мода и сверяет sha256 — файлы `psiphon-tunnel-core-arm64` и `psiphon-tunnel-core-mipsle` должны лежать рядом с пакетами. Хранится в `/opt/etc/awg-manager/psiphon/`.
+Клиент Psiphon ([psiphon-tunnel-core](https://github.com/CluvexStudio/psiphon-tunnel-core/tree/shirokhorshid), GPL-3.0, ветка shirokhorshid, коммит 83aa73b; ConsoleClient, Go 1.26, сжат UPX) в пакет не входит: панель скачивает его из репозитория мода и сверяет sha256 — файл `psiphon-tunnel-core-arm64` должен лежать рядом с пакетами. Хранится в `/opt/etc/awg-manager/psiphon/`.
 
 **Транспорт WARP-MASQUE (только aarch64).** Cloudflare WARP по протоколу MASQUE (QUIC, для провайдера — HTTPS на UDP 443) через движок [Aether](https://github.com/arman-org/Aether) 2.4.0-1 (AGPL-3.0, скачивается по требованию, сверяется sha256). Сам наружу не выпускает (выход у него в России) — он нужен как путь для туннелей Psiphon: провайдер видит Cloudflare, сайты — IP Psiphon в выбранной стране. На карточке — шлюз, дата-центр и сколько туннелей Psiphon через него идут; «Новый шлюз» перезапускает Aether с поиском шлюза; автопилот делает это сам после двух проверок без связи подряд. Личность WARP создаётся при первом включении (если api.cloudflareclient.com заблокирован — через туннели роутера или прокси Mozilla VPN).
 
@@ -270,11 +270,11 @@
 
 | Архитектура | Роутеры | Файл | SHA256 |
 |---|---|---|---|
-| `aarch64-3.10` | Peak, Ultra, Giga (KN-1012), Hopper и др. | `awg-manager_2.21.4-mod1.56b_aarch64-3.10-kn.ipk` | `36e6921eff206436858eb154c8a44b65ea67c76ee0f089acf45b86f58e4e7873` |
-| `mipsel-3.4` | Giga, Viva, Extra, City и др. (MT7621/MT7628) | `awg-manager_2.21.4-mod1.56b_mipsel-3.4-kn.ipk` | `32f1a2dc8a585cb664cc119b5fadc282a67f6fb991a1cf24739232772c3f6d10` |
-| `mips-3.4` | модели на big-endian MIPS | `awg-manager_2.21.4-mod1.56b_mips-3.4-kn.ipk` | `0920b1b61910e9f5edcc086e9d516fa4237e9833888e3ccbb90a790b6d14cae8` |
-| `aarch64-3.10` **lite** | aarch64 с маленьким накопителем | `awg-manager_2.21.4-mod1.56b.lite_aarch64-3.10-kn.ipk` | `2b7de6c53550bfe6b0631505b7f2d1b4b5b40d957a68cfbfe55a2ff956f30529` |
-| `mipsel-3.4` **lite** | mipsel с маленьким накопителем | `awg-manager_2.21.4-mod1.56b.lite_mipsel-3.4-kn.ipk` | `1051982e1401c887730308a99382b4cde5c19bae7b1573db9366cc48f2cea692` |
+| `aarch64-3.10` | Peak, Ultra, Giga (KN-1012), Hopper и др. | `awg-manager_2.21.4-mod1.60b_aarch64-3.10-kn.ipk` | `26e36e7d1d6951cc5a115d0ea9d0a3a72398fd3b750ac7d440ec0b3258ad044f` |
+| `mipsel-3.4` | Giga, Viva, Extra, City и др. (MT7621/MT7628) | `awg-manager_2.21.4-mod1.60b_mipsel-3.4-kn.ipk` | `959ea5ce0ff732d9e5d6df706f3c981b0082c583f0fac640bb9f4f65e5091575` |
+| `mips-3.4` | модели на big-endian MIPS | `awg-manager_2.21.4-mod1.60b_mips-3.4-kn.ipk` | `6756ff6f062e61926129d6f80c5ad036281cd9eb9e5d8fe6bdfc696722c9bfb6` |
+| `aarch64-3.10` **lite** | aarch64 с маленьким накопителем | `awg-manager_2.21.4-mod1.60b.lite_aarch64-3.10-kn.ipk` | `dfa06e200079e016aa54ac9ed10692c417a4c36b938d11f6531616d4858a3c50` |
+| `mipsel-3.4` **lite** | mipsel с маленьким накопителем | `awg-manager_2.21.4-mod1.60b.lite_mipsel-3.4-kn.ipk` | `ecfc155291bdf66794e8c180984c28f3b9a8ac8019d0e72f787ff60c3b0debc4` |
 
 Узнать архитектуру роутера:
 
@@ -291,7 +291,7 @@ opkg print-architecture
 Нужен Keenetic с Entware и компонентом WireGuard. Команда выполняется по SSH в Entware и сама определяет архитектуру:
 
 ```sh
-opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.56b_${A}-kn.ipk" && opkg install /opt/tmp/awgm.ipk
+opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.60b_${A}-kn.ipk" && opkg install /opt/tmp/awgm.ipk
 ```
 
 После установки панель доступна по адресу роутера на порту 2222, например `http://192.168.1.1:2222`.
@@ -301,7 +301,7 @@ opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarc
 Перед обновлением сделайте бэкап в панели. Туннели и настройки сохраняются.
 
 ```sh
-A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.56b_${A}-kn.ipk" && sha256sum /opt/tmp/awgm.ipk && opkg install /opt/tmp/awgm.ipk
+A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.60b_${A}-kn.ipk" && sha256sum /opt/tmp/awgm.ipk && opkg install /opt/tmp/awgm.ipk
 ```
 
 Сверьте SHA256 с таблицей. В выводе opkg должна быть строка `Upgrading awg-manager ... Tunnels will continue running during upgrade`.
@@ -315,24 +315,24 @@ A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case 
 Файл скачивается в оперативку (`/tmp`), чтобы не занимать накопитель. Команда сама определяет архитектуру (aarch64 или mipsel):
 
 ```sh
-A=$(opkg print-architecture | grep -oE "aarch64|mipsel" | head -n 1); case "$A" in aarch64) F=awg-manager_2.21.4-mod1.56b.lite_aarch64-3.10-kn.ipk ;; mipsel) F=awg-manager_2.21.4-mod1.56b.lite_mipsel-3.4-kn.ipk ;; *) echo "No lite build for this architecture"; false ;; esac && curl -fL -o /tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/$F" && sha256sum /tmp/awgm.ipk && opkg install --tmp-dir /tmp /tmp/awgm.ipk; rm -f /tmp/awgm.ipk
+A=$(opkg print-architecture | grep -oE "aarch64|mipsel" | head -n 1); case "$A" in aarch64) F=awg-manager_2.21.4-mod1.60b.lite_aarch64-3.10-kn.ipk ;; mipsel) F=awg-manager_2.21.4-mod1.60b.lite_mipsel-3.4-kn.ipk ;; *) echo "No lite build for this architecture"; false ;; esac && curl -fL -o /tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/$F" && sha256sum /tmp/awgm.ipk && opkg install --tmp-dir /tmp /tmp/awgm.ipk; rm -f /tmp/awgm.ipk
 ```
 
 Или короткой командой для своей архитектуры — её удобнее вставлять в терминал:
 
 ```sh
 # aarch64 (Ultra, Peak, Giga KN-1012…)
-cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.56b.lite_aarch64-3.10-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
+cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.60b.lite_aarch64-3.10-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
 ```
 
 ```sh
 # mipsel (Giga KN-1010, Viva, Extra…)
-cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.56b.lite_mipsel-3.4-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
+cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.60b.lite_mipsel-3.4-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
 ```
 
 > Копируйте команды со страницы README, а не из окна терминала: в терминале длинная строка уже разбита переносами, и вставленная обратно команда ломается (появляется приглашение `>` — нажмите Ctrl+C).
 
-Lite-версия (`2.21.4-mod1.56b.lite`) ставится поверх официальной и поверх обычной mod 1.56b как обновление. Про `Not downgrading` — см. раздел выше.
+Lite-версия (`2.21.4-mod1.60b.lite`) ставится поверх официальной и поверх обычной mod 1.60b как обновление. Про `Not downgrading` — см. раздел выше.
 
 ## Удаление
 
