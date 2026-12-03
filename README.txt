@@ -8,7 +8,7 @@
 - Документация: https://awgm.hoaxisr.ru/install/
 - Сообщество: [@awgmanager](https://t.me/awgmanager)
 
-Основа: AWG Manager 2.21.2. Версия сборки — **mod 1.33b** (`2.21.2-mod1.33b`), бета.
+Основа: AWG Manager 2.21.4. Версия сборки — **mod 1.54b** (`2.21.4-mod1.54b`), бета.
 
 **Чем отличается от официальной версии:**
 
@@ -16,7 +16,7 @@
 - watchdog туннелей AmneziaWG: несколько целей, проверки HTTP / ICMP / TCP / Telegram, переподключение и выключение-включение туннеля при отсутствии связи;
 - проверка доступности (Telegram, сайт, IP) и автопереключение туннелей в маршрутах NDMS, блокировка, если все туннели недоступны;
 - встроенный Mozilla VPN: несколько подключений из разных стран, интерфейс для маршрутов роутера, вкладка на странице «Туннели», выход до Mozilla напрямую или через любой туннель роутера;
-- WARP-MASQUE (Ultra): WARP поверх QUIC/HTTP3 со сканером узлов и автопилотом в «WARP Сканере»;
+- туннели Psiphon (aarch64 и mipsel): своя страна выхода, путь через WARP-MASQUE, AWG-туннель или напрямую — вкладка «MASQUE · Psiphon» в «Туннелях»;
 - плейлисты IPTV (M3U): ссылка на плейлист превращается в правило маршрута, панель сама находит серверы видео и обновляет правило, когда провайдер их меняет;
 - устройства на маршрутах: на карточке правила NDMS видно, какие устройства сейчас по нему ходят и не идёт ли их трафик мимо туннеля;
 - проверка Telegram по MTProto в «WARP Сканере»;
@@ -108,7 +108,7 @@
 
 **Несколько подключений.** Кнопка **«+ Подключение»** под карточками добавляет ещё одну копию ядра со своей страной, портом (10811, 10812…) и интерфейсом для маршрутов. Имя в маршрутах обновляется само при переименовании и смене страны. Аккаунты можно скопировать из уже работающего подключения и выбрать, какой из них активен. До 8 подключений, около 15–20 МБ памяти на каждое.
 
-Вкладка устроена как вкладка AmneziaWG: сверху число подключений и кнопка «+ Подключение», сводка (сколько подключений работает, пиковая скорость, суммарный обмен, активный аккаунт), затем карточки. На карточке видно, используется ли её интерфейс в маршрутах NDMS. Настройки подключения (страна, сервер, маршруты NDMS, переименование) открываются кнопкой «Изменить» на карточке; ниже свёрнуты «Аккаунты Mozilla» и «Журнал ядра». Подключение выбирается нажатием на его название или ⚙ на карточке — выбранная карточка подсвечивается. Отдельного пункта «Mozilla VPN» в верхнем меню больше нет; старый адрес `/mozvpn` открывает эту вкладку. Карточки устроены как у туннелей AmneziaWG: такой же переключатель и значок отклика с проверкой связи, под названием — отметка, используется ли интерфейс в маршрутах; сервер (скрыт), порт прокси, «Подключение» (страна и путь до Mozilla: «напрямую» или «через WARP»; как выбран сервер — в подсказке; страна меняется кнопкой «Изменить»), выходной IP и город, IPv6, uptime, остаток трафика аккаунта, кнопки «Изменить», «Тест», «Рестарт» и график трафика со скоростью ↓/↑. «Тест» открывает то же окно, что у туннелей AmneziaWG: замер скорости, проверка соединения и проверка IP — через SOCKS-прокси подключения. iperf3 через прокси не работает, поэтому скорость меряется по серверам Cloudflare (4 потока, по 8 секунд на загрузку и отдачу). Трафик считается на интерфейсе роутера ProxyN — то есть то, что идёт в Mozilla через маршруты NDMS и политики.
+Вкладка устроена как вкладка AmneziaWG: сверху число подключений и кнопка «+ Подключение», сводка (сколько подключений работает, пиковая скорость, суммарный обмен, активный аккаунт), затем карточки. На карточке видно, используется ли её интерфейс в маршрутах NDMS. Настройки подключения открываются окном по кнопке «Изменить» (или ⚙) на карточке: вкладки «Подключение» (страна, текущий сервер, путь трафика), «Выход до Mozilla», «Маршруты», «Аккаунты», «Журнал»; внизу «Тест», «Рестарт», «Выключить прокси». Подключение выбирается нажатием на его название или ⚙ на карточке — выбранная карточка подсвечивается. Отдельного пункта «Mozilla VPN» в верхнем меню больше нет; старый адрес `/mozvpn` открывает эту вкладку. Карточки устроены как у туннелей AmneziaWG: такой же переключатель и значок отклика с проверкой связи, под названием — отметка, используется ли интерфейс в маршрутах; сервер (скрыт), порт прокси, «Подключение» (страна и путь до Mozilla: «напрямую» или «через WARP»; как выбран сервер — в подсказке; страна меняется кнопкой «Изменить»), выходной IP и город, IPv6, uptime, остаток трафика аккаунта, кнопки «Изменить», «Тест», «Рестарт» и график трафика со скоростью ↓/↑. «Тест» открывает то же окно, что у туннелей AmneziaWG: замер скорости, проверка соединения и проверка IP — через SOCKS-прокси подключения. iperf3 через прокси не работает, поэтому скорость меряется по серверам Cloudflare (4 потока, по 8 секунд на загрузку и отдачу). Трафик считается на интерфейсе роутера ProxyN — то есть то, что идёт в Mozilla через маршруты NDMS и политики.
 
 Ядро само следит за соединением: обрыв замечает примерно за 8 секунд и переподключается, а сервер, который не работает, меняет на другой сервер той же страны. Упавший процесс ядра AWG Manager перезапускает.
 
@@ -224,6 +224,8 @@
 - **Память:** данные лежат в `/opt/etc/awg-manager/attendance/` — по файлу на месяц, около 1–3 МБ за год на офис из 20–30 человек, плюс `marks.json` и `calendar.json` (десятки КБ); на диск пишется раз в 10 минут.
 - Время прихода и ухода, привязанное к человеку, — персональные данные: сотрудников нужно письменно уведомить об учёте.
 
+**ProtonVPN (из основы 2.21.4).** «WARP Сканер» → вкладка **ProtonVPN**: бесплатный ProtonVPN через сторонний сервис или свои конфиги .conf; туннель Proton идёт через WARP, автопилот меняет сервер Proton.
+
 ### 8. Проверка Telegram в «WARP Сканере»
 
 Проверка идёт **по протоколу MTProto к серверам самого мессенджера**, как подключается приложение (веб-серверы telegram.org через WARP бывают недоступны, даже когда Telegram работает). Регистрация, бот и api_id не нужны.
@@ -232,18 +234,21 @@
 - **Скорость приёма** — около 256 КБ служебных данных MTProto от DC2, не ниже порога в КБ/с. Если сервер не даёт замерить скорость, проверяется только время ответа.
 - **Автопилот** проверяет Telegram через туннель и при провале меняет узел; при замене выбирает первый кандидат, через который Telegram проходит. Если Telegram не прошёл ни через один кандидат, а текущий узел переехал в запрещённый колокейшн, вышел в неразрешённую страну или пропала связь, автопилот всё равно меняет узел — на лучший по пингу; если причина только в Telegram, узел остаётся прежним.
 - **Ручной скан** проверяет Telegram через найденные узлы (колонка TG), плохие узлы уходят в конец списка.
-- Кнопка **«Проверить Telegram»** — разовая проверка.
+- Кнопка **«Проверить Telegram»** на карточке туннеля вверху вкладки — разовый замер без скана.
 
-### 9. WARP-MASQUE в «WARP Сканере» (только Ultra / aarch64)
+**Как устроена вкладка.** Сверху — карточки туннелей WARP под автопилотом и WARP-MASQUE: пинг, скорость Telegram, процент успешных проверок, число замен, лента последних проверок (зелёный — норма, жёлтый — медленно или была замена, красный — сбой). Клик по карточке открывает «Автопилот» или «MASQUE». Ниже вкладки: «Скан узлов», «Автопилот», «MASQUE», «Подбор маскировки» (find-junk), «Журнал» подмен.
 
-«Инструменты» → «WARP Сканер» → «Радар узлов» → кнопка **MASQUE**. Это Cloudflare WARP по протоколу MASQUE (QUIC/HTTP3, тот же, что у Mozilla VPN): для провайдера соединение выглядит как обычный HTTPS-сайт на UDP 443. Движок — [usque](https://github.com/Diniboy1123/usque) 4.2.1 (MIT, автор Diniboy1123), ставится в пакете для aarch64 отдельной программой `/opt/sbin/awgm-masque`. В сборках для mipsel/mips его пока нет.
+### 9. MASQUE · Psiphon: туннели Psiphon (aarch64 и mipsel) и транспорт WARP-MASQUE (aarch64)
 
-1. Включите переключатель **WARP-MASQUE** — при первом включении сам создаётся бесплатный аккаунт WARP (как в официальном приложении; нужен доступ к api.cloudflareclient.com) и интерфейс роутера **«WARP-MASQUE»** (ProxyN, SOCKS5 127.0.0.1:10840). Его можно выбрать в «Маршрутизация» → NDMS и как выход для Mozilla VPN.
-2. **«Сканировать»** — панель пингует узлы Cloudflare по QUIC (подсеть 162.159.198.x, порты 443, 500, 1701, 4500, 4443, 8443, 8095; плюс запасной HTTP/2 по TCP) и проверяет лучшие полным туннелем: дата-центр (колонка), задержка, выходной IP, Telegram. Занимает около 1–2 минут, работающий туннель при этом не прерывается.
-3. **«Подключить»** у узла — туннель переходит на него (перезапуск движка, 1–2 секунды обрыва).
-4. **«Исключить дата-центры»** (например DME, LED), **«Проверять Telegram»**, **«Автопилот»** — раз в минуту проверяет дата-центр туннеля; если он в исключённых, не работает Telegram или туннель дважды подряд не ответил — проверяет другие узлы из скана (при необходимости сканирует заново) и переключается на лучший. Если хороших нет, а туннель не работает, берёт любой живой узел. Всё пишется в «Журнал автопилота».
+«Туннели» → вкладка **MASQUE · Psiphon** (на Giga и других mipsel — **Psiphon**).
 
-Важно: колонку у MASQUE во многом выбирает маршрутизация самого Cloudflare, а адресов узлов немного, поэтому уйти из исключённого дата-центра получается не всегда — тогда автопилот пишет об этом в журнал и остаётся на текущем узле.
+**Туннели Psiphon.** «+ Туннель Psiphon» — страна выхода (DE, NL, US…) и **«Через»**: WARP-MASQUE, любой AWG-туннель роутера (например WARP HEL) или напрямую. У каждого туннеля свой процесс клиента, SOCKS5 на 127.0.0.1:10870+N и интерфейс роутера ProxyN с именем туннеля — его можно выбрать в «Маршрутизация» → NDMS и «выходом до Mozilla». Переключатель на карточке включает туннель (при первом включении скачивается клиент). В настройках (✎ «Изменить»): страна, «через», **«Если транспорт упал»** — ждать или пока идти напрямую, автопилот (проверка раз в минуту, 5 минут без связи — перезапуск), проверка Telegram (раз в 10 минут), имя, журнал. До 4 туннелей на aarch64, до 2 на mipsel.
+
+Клиент Psiphon ([psiphon-tunnel-core](https://github.com/CluvexStudio/psiphon-tunnel-core/tree/shirokhorshid), GPL-3.0, ветка shirokhorshid, коммит 83aa73b; ConsoleClient, Go 1.26, сжат UPX) в пакет не входит: панель скачивает его из репозитория мода и сверяет sha256 — файлы `psiphon-tunnel-core-arm64` и `psiphon-tunnel-core-mipsle` должны лежать рядом с пакетами. Хранится в `/opt/etc/awg-manager/psiphon/`.
+
+**Транспорт WARP-MASQUE (только aarch64).** Cloudflare WARP по протоколу MASQUE (QUIC, для провайдера — HTTPS на UDP 443) через движок [Aether](https://github.com/arman-org/Aether) 2.4.0-1 (AGPL-3.0, скачивается по требованию, сверяется sha256). Сам наружу не выпускает (выход у него в России) — он нужен как путь для туннелей Psiphon: провайдер видит Cloudflare, сайты — IP Psiphon в выбранной стране. На карточке — шлюз, дата-центр и сколько туннелей Psiphon через него идут; «Новый шлюз» перезапускает Aether с поиском шлюза; автопилот делает это сам после двух проверок без связи подряд. Личность WARP создаётся при первом включении (если api.cloudflareclient.com заблокирован — через туннели роутера или прокси Mozilla VPN).
+
+При обновлении с версий, где Psiphon жил внутри WARP-MASQUE, он переносится в туннель «Psiphon <страна>» через WARP-MASQUE с тем же интерфейсом ProxyN — маршруты продолжают работать.
 
 ### 10. Lite-версии (aarch64 и mipsel)
 
@@ -265,11 +270,11 @@
 
 | Архитектура | Роутеры | Файл | SHA256 |
 |---|---|---|---|
-| `aarch64-3.10` | Peak, Ultra, Giga (KN-1012), Hopper и др. | `awg-manager_2.21.2-mod1.33b_aarch64-3.10-kn.ipk` | `fff5d67f231158563dfb1c7edc21e8c9c62c1f4e8acf3f52d0ee1803ca223b88` |
-| `mipsel-3.4` | Giga, Viva, Extra, City и др. (MT7621/MT7628) | `awg-manager_2.21.2-mod1.33b_mipsel-3.4-kn.ipk` | `48e2fd02800c9842c67936323f6c46686fcbb77212c40b6817747a5ac81f196f` |
-| `mips-3.4` | модели на big-endian MIPS | `awg-manager_2.21.2-mod1.33b_mips-3.4-kn.ipk` | `8015f22ba0d7e312bda07e89ebbb421a85a347e5d56b967f57f7a1da5a697737` |
-| `aarch64-3.10` **lite** | aarch64 с маленьким накопителем | `awg-manager_2.21.2-mod1.33b.lite_aarch64-3.10-kn.ipk` | `e450d3fc56090e44bc422da610b7e5b4126495f31799eb5e77bd69778d292fb0` |
-| `mipsel-3.4` **lite** | mipsel с маленьким накопителем | `awg-manager_2.21.2-mod1.33b.lite_mipsel-3.4-kn.ipk` | `b593562722748368ece99243406941fe56bcb0eda9aa14ac1eee3bc4f4d70f76` |
+| `aarch64-3.10` | Peak, Ultra, Giga (KN-1012), Hopper и др. | `awg-manager_2.21.4-mod1.54b_aarch64-3.10-kn.ipk` | `4e4c16ca673efbbe0de789fc720aece3880484006cb6051bef562f88542f61e7` |
+| `mipsel-3.4` | Giga, Viva, Extra, City и др. (MT7621/MT7628) | `awg-manager_2.21.4-mod1.54b_mipsel-3.4-kn.ipk` | `9951c08e5e7928e2390141cd19816653d6ce95ce103570bbb93193f6eeba907c` |
+| `mips-3.4` | модели на big-endian MIPS | `awg-manager_2.21.4-mod1.54b_mips-3.4-kn.ipk` | `01a6be4ca30a7ffffa242340fffdadd8388abc4beac8251aa90ffad9937527c5` |
+| `aarch64-3.10` **lite** | aarch64 с маленьким накопителем | `awg-manager_2.21.4-mod1.54b.lite_aarch64-3.10-kn.ipk` | `8b2c4978988d65bca246d39502e85220a6fd347282fe4352d34b365860c2dd4e` |
+| `mipsel-3.4` **lite** | mipsel с маленьким накопителем | `awg-manager_2.21.4-mod1.54b.lite_mipsel-3.4-kn.ipk` | `06b31e67010352a6c7ea4c9d63227ab205f09680f3a7178eb0930ef3bd70fb68` |
 
 Узнать архитектуру роутера:
 
@@ -286,7 +291,7 @@ opkg print-architecture
 Нужен Keenetic с Entware и компонентом WireGuard. Команда выполняется по SSH в Entware и сама определяет архитектуру:
 
 ```sh
-opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.2-mod1.33b_${A}-kn.ipk" && opkg install /opt/tmp/awgm.ipk
+opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.54b_${A}-kn.ipk" && opkg install /opt/tmp/awgm.ipk
 ```
 
 После установки панель доступна по адресу роутера на порту 2222, например `http://192.168.1.1:2222`.
@@ -296,7 +301,7 @@ opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarc
 Перед обновлением сделайте бэкап в панели. Туннели и настройки сохраняются.
 
 ```sh
-A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.2-mod1.33b_${A}-kn.ipk" && sha256sum /opt/tmp/awgm.ipk && opkg install /opt/tmp/awgm.ipk
+A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.54b_${A}-kn.ipk" && sha256sum /opt/tmp/awgm.ipk && opkg install /opt/tmp/awgm.ipk
 ```
 
 Сверьте SHA256 с таблицей. В выводе opkg должна быть строка `Upgrading awg-manager ... Tunnels will continue running during upgrade`.
@@ -310,24 +315,24 @@ A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case 
 Файл скачивается в оперативку (`/tmp`), чтобы не занимать накопитель. Команда сама определяет архитектуру (aarch64 или mipsel):
 
 ```sh
-A=$(opkg print-architecture | grep -oE "aarch64|mipsel" | head -n 1); case "$A" in aarch64) F=awg-manager_2.21.2-mod1.33b.lite_aarch64-3.10-kn.ipk ;; mipsel) F=awg-manager_2.21.2-mod1.33b.lite_mipsel-3.4-kn.ipk ;; *) echo "No lite build for this architecture"; false ;; esac && curl -fL -o /tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/$F" && sha256sum /tmp/awgm.ipk && opkg install --tmp-dir /tmp /tmp/awgm.ipk; rm -f /tmp/awgm.ipk
+A=$(opkg print-architecture | grep -oE "aarch64|mipsel" | head -n 1); case "$A" in aarch64) F=awg-manager_2.21.4-mod1.54b.lite_aarch64-3.10-kn.ipk ;; mipsel) F=awg-manager_2.21.4-mod1.54b.lite_mipsel-3.4-kn.ipk ;; *) echo "No lite build for this architecture"; false ;; esac && curl -fL -o /tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/$F" && sha256sum /tmp/awgm.ipk && opkg install --tmp-dir /tmp /tmp/awgm.ipk; rm -f /tmp/awgm.ipk
 ```
 
 Или короткой командой для своей архитектуры — её удобнее вставлять в терминал:
 
 ```sh
 # aarch64 (Ultra, Peak, Giga KN-1012…)
-cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.2-mod1.33b.lite_aarch64-3.10-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
+cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.54b.lite_aarch64-3.10-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
 ```
 
 ```sh
 # mipsel (Giga KN-1010, Viva, Extra…)
-cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.2-mod1.33b.lite_mipsel-3.4-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
+cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.54b.lite_mipsel-3.4-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
 ```
 
 > Копируйте команды со страницы README, а не из окна терминала: в терминале длинная строка уже разбита переносами, и вставленная обратно команда ломается (появляется приглашение `>` — нажмите Ctrl+C).
 
-Lite-версия (`2.21.2-mod1.33b.lite`) ставится поверх официальной и поверх обычной mod 1.33b как обновление. Про `Not downgrading` — см. раздел выше.
+Lite-версия (`2.21.4-mod1.54b.lite`) ставится поверх официальной и поверх обычной mod 1.54b как обновление. Про `Not downgrading` — см. раздел выше.
 
 ## Удаление
 
@@ -343,4 +348,3 @@ opkg remove --force-removal-of-dependent-packages awg-manager && rm -rf /opt/etc
 
 MIT — как и у оригинального проекта. Copyright (c) 2026 hoaxisr.
 Ядро Mozilla VPN (`awgm-mozvpn`) — Arman VPN, GPLv3, запускается отдельной программой; лицензия и ссылка на исходники — в `/opt/share/awgm-mozvpn/`.
-Движок WARP-MASQUE (`awgm-masque`, только aarch64) — usque, MIT, запускается отдельной программой; лицензия и ссылка на исходники — в `/opt/share/awgm-masque/`.
