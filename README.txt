@@ -8,7 +8,7 @@
 - Документация: https://awgm.hoaxisr.ru/install/
 - Сообщество: [@awgmanager](https://t.me/awgmanager)
 
-Основа: AWG Manager 2.21.4. Версия сборки — **mod 1.54b** (`2.21.4-mod1.54b`), бета.
+Основа: AWG Manager 2.21.4. Версия сборки — **mod 1.55b** (`2.21.4-mod1.55b`), бета.
 
 **Чем отличается от официальной версии:**
 
@@ -121,7 +121,7 @@
 
 На карточке в строке «Подключение» видно «страна · через <туннель>» (голубым); если туннель недоступен — причина в подсказке. Работает на всех роутерах, включая Giga; на слабых роутерах двойное шифрование (туннель + Mozilla) заметно снижает скорость.
 
-Ядро — Arman VPN 1.0.21. Его собственный запасной путь через WARP (движок Aether) в сборку не входит: ту же задачу решает «Выход до Mozilla» через туннель WARP-MASQUE или AWG-туннель WARP.
+Ядро — Arman VPN 1.0.22. Его собственный запасной путь через WARP (движок Aether) в сборку не входит: ту же задачу решает «Выход до Mozilla» через туннель WARP-MASQUE или AWG-туннель WARP.
 
 Ограничения: 50 ГБ в месяц на аккаунт (если в аккаунте не «без лимита»). Неофициальный клиент, не связан с Mozilla: условия и доступность сервиса определяет Mozilla, аккаунт могут ограничить. На mips/mipsel ядро официально не поддерживается автором — работает, но может быть медленнее.
 
@@ -263,18 +263,18 @@
 - Если на накопителе меньше 48 МБ свободно (Giga и другие роутеры со встроенной памятью), пакет скачивается и распаковывается в оперативке (/tmp), как в командах установки lite.
 - Архитектура и вариант (lite или обычный — по версии пакета в opkg) определяются сами; пакет проверяется по sha256 из `mod.json` и ставится обычным `opkg install` — туннели и настройки сохраняются, перед установкой делается снимок.
 - «Что нового» берётся из `CHANGELOG.md` репозитория.
-- **Ядро Mozilla VPN.** Раз в сутки панель сверяет версию ядра в пакете с файлом версий автора на GitHub. Если у автора вышла новая версия, на вкладке Mozilla VPN рядом с «ядро 1.0.21» появляется жёлтая плашка «доступно …» (подсказка и ссылка на проект автора), а в «Настройки → Обновления» — строка «Ядро Mozilla VPN». Само ядро обновляется следующей сборкой мода: перед выпуском новая версия проверяется с панелью.
+- **Ядро Mozilla VPN.** Раз в сутки панель сверяет версию ядра в пакете с файлом версий автора на GitHub. Если у автора вышла новая версия, на вкладке Mozilla VPN рядом с «ядро 1.0.22» появляется жёлтая плашка «доступно …» (подсказка и ссылка на проект автора), а в «Настройки → Обновления» — строка «Ядро Mozilla VPN». Само ядро обновляется следующей сборкой мода: перед выпуском новая версия проверяется с панелью.
 - Каналы «Стабильный» и «Разработка» — официальные сборки: они **заменят мод** официальной версией.
 
 ## Файлы
 
 | Архитектура | Роутеры | Файл | SHA256 |
 |---|---|---|---|
-| `aarch64-3.10` | Peak, Ultra, Giga (KN-1012), Hopper и др. | `awg-manager_2.21.4-mod1.54b_aarch64-3.10-kn.ipk` | `4e4c16ca673efbbe0de789fc720aece3880484006cb6051bef562f88542f61e7` |
-| `mipsel-3.4` | Giga, Viva, Extra, City и др. (MT7621/MT7628) | `awg-manager_2.21.4-mod1.54b_mipsel-3.4-kn.ipk` | `9951c08e5e7928e2390141cd19816653d6ce95ce103570bbb93193f6eeba907c` |
-| `mips-3.4` | модели на big-endian MIPS | `awg-manager_2.21.4-mod1.54b_mips-3.4-kn.ipk` | `01a6be4ca30a7ffffa242340fffdadd8388abc4beac8251aa90ffad9937527c5` |
-| `aarch64-3.10` **lite** | aarch64 с маленьким накопителем | `awg-manager_2.21.4-mod1.54b.lite_aarch64-3.10-kn.ipk` | `8b2c4978988d65bca246d39502e85220a6fd347282fe4352d34b365860c2dd4e` |
-| `mipsel-3.4` **lite** | mipsel с маленьким накопителем | `awg-manager_2.21.4-mod1.54b.lite_mipsel-3.4-kn.ipk` | `06b31e67010352a6c7ea4c9d63227ab205f09680f3a7178eb0930ef3bd70fb68` |
+| `aarch64-3.10` | Peak, Ultra, Giga (KN-1012), Hopper и др. | `awg-manager_2.21.4-mod1.55b_aarch64-3.10-kn.ipk` | `fe548ec20c3214670cfb26b317415d5f9fa4b38029f1f5f33d788fdd65a14078` |
+| `mipsel-3.4` | Giga, Viva, Extra, City и др. (MT7621/MT7628) | `awg-manager_2.21.4-mod1.55b_mipsel-3.4-kn.ipk` | `45e44f0990f66b899ba15bb79fb8968daf82520982e8d9e20f05b08f353f4fa7` |
+| `mips-3.4` | модели на big-endian MIPS | `awg-manager_2.21.4-mod1.55b_mips-3.4-kn.ipk` | `4ec7e363c719f71dad6df952e245cad48bb1f90432248b59d8e60681d272ee96` |
+| `aarch64-3.10` **lite** | aarch64 с маленьким накопителем | `awg-manager_2.21.4-mod1.55b.lite_aarch64-3.10-kn.ipk` | `c306ae712d7c21fdd5083153aff27106192cbe72120924da26857fa9db0a5db4` |
+| `mipsel-3.4` **lite** | mipsel с маленьким накопителем | `awg-manager_2.21.4-mod1.55b.lite_mipsel-3.4-kn.ipk` | `2744f8bfec2c8f63cb35793233ab2f82e52ff2d567f6068012ee784f1bd9f22b` |
 
 Узнать архитектуру роутера:
 
@@ -291,7 +291,7 @@ opkg print-architecture
 Нужен Keenetic с Entware и компонентом WireGuard. Команда выполняется по SSH в Entware и сама определяет архитектуру:
 
 ```sh
-opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.54b_${A}-kn.ipk" && opkg install /opt/tmp/awgm.ipk
+opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.55b_${A}-kn.ipk" && opkg install /opt/tmp/awgm.ipk
 ```
 
 После установки панель доступна по адресу роутера на порту 2222, например `http://192.168.1.1:2222`.
@@ -301,7 +301,7 @@ opkg update && opkg install curl && A=$(opkg print-architecture | grep -oE "aarc
 Перед обновлением сделайте бэкап в панели. Туннели и настройки сохраняются.
 
 ```sh
-A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.54b_${A}-kn.ipk" && sha256sum /opt/tmp/awgm.ipk && opkg install /opt/tmp/awgm.ipk
+A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case "$A" in aarch64) A=aarch64-3.10 ;; mipsel) A=mipsel-3.4 ;; mips) A=mips-3.4 ;; *) echo "Unsupported architecture"; false ;; esac && curl -fL -o /opt/tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.55b_${A}-kn.ipk" && sha256sum /opt/tmp/awgm.ipk && opkg install /opt/tmp/awgm.ipk
 ```
 
 Сверьте SHA256 с таблицей. В выводе opkg должна быть строка `Upgrading awg-manager ... Tunnels will continue running during upgrade`.
@@ -315,24 +315,24 @@ A=$(opkg print-architecture | grep -oE "aarch64|mipsel|mips" | head -n 1); case 
 Файл скачивается в оперативку (`/tmp`), чтобы не занимать накопитель. Команда сама определяет архитектуру (aarch64 или mipsel):
 
 ```sh
-A=$(opkg print-architecture | grep -oE "aarch64|mipsel" | head -n 1); case "$A" in aarch64) F=awg-manager_2.21.4-mod1.54b.lite_aarch64-3.10-kn.ipk ;; mipsel) F=awg-manager_2.21.4-mod1.54b.lite_mipsel-3.4-kn.ipk ;; *) echo "No lite build for this architecture"; false ;; esac && curl -fL -o /tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/$F" && sha256sum /tmp/awgm.ipk && opkg install --tmp-dir /tmp /tmp/awgm.ipk; rm -f /tmp/awgm.ipk
+A=$(opkg print-architecture | grep -oE "aarch64|mipsel" | head -n 1); case "$A" in aarch64) F=awg-manager_2.21.4-mod1.55b.lite_aarch64-3.10-kn.ipk ;; mipsel) F=awg-manager_2.21.4-mod1.55b.lite_mipsel-3.4-kn.ipk ;; *) echo "No lite build for this architecture"; false ;; esac && curl -fL -o /tmp/awgm.ipk "https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/$F" && sha256sum /tmp/awgm.ipk && opkg install --tmp-dir /tmp /tmp/awgm.ipk; rm -f /tmp/awgm.ipk
 ```
 
 Или короткой командой для своей архитектуры — её удобнее вставлять в терминал:
 
 ```sh
 # aarch64 (Ultra, Peak, Giga KN-1012…)
-cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.54b.lite_aarch64-3.10-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
+cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.55b.lite_aarch64-3.10-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
 ```
 
 ```sh
 # mipsel (Giga KN-1010, Viva, Extra…)
-cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.54b.lite_mipsel-3.4-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
+cd /tmp && curl -fL -o awgm.ipk https://raw.githubusercontent.com/mariyaivashkiv8267-bit/test/main/awg-manager_2.21.4-mod1.55b.lite_mipsel-3.4-kn.ipk && sha256sum awgm.ipk && opkg install --tmp-dir /tmp awgm.ipk; rm -f awgm.ipk
 ```
 
 > Копируйте команды со страницы README, а не из окна терминала: в терминале длинная строка уже разбита переносами, и вставленная обратно команда ломается (появляется приглашение `>` — нажмите Ctrl+C).
 
-Lite-версия (`2.21.4-mod1.54b.lite`) ставится поверх официальной и поверх обычной mod 1.54b как обновление. Про `Not downgrading` — см. раздел выше.
+Lite-версия (`2.21.4-mod1.55b.lite`) ставится поверх официальной и поверх обычной mod 1.55b как обновление. Про `Not downgrading` — см. раздел выше.
 
 ## Удаление
 
