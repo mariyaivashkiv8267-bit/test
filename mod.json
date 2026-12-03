@@ -1,26 +1,26 @@
 {
-  "version": "2.21.4-mod1.56b",
+  "version": "2.21.4-mod1.57b",
   "date": "2026-12-02",
   "files": {
     "aarch64-3.10": {
-      "file": "awg-manager_2.21.4-mod1.56b_aarch64-3.10-kn.ipk",
-      "sha256": "36e6921eff206436858eb154c8a44b65ea67c76ee0f089acf45b86f58e4e7873"
+      "file": "awg-manager_2.21.4-mod1.57b_aarch64-3.10-kn.ipk",
+      "sha256": "5e17df36f12776d03dac3c8b35300887411c0ad28e4beb3a0235d4684d507900"
     },
     "mipsel-3.4": {
-      "file": "awg-manager_2.21.4-mod1.56b_mipsel-3.4-kn.ipk",
-      "sha256": "32f1a2dc8a585cb664cc119b5fadc282a67f6fb991a1cf24739232772c3f6d10"
+      "file": "awg-manager_2.21.4-mod1.57b_mipsel-3.4-kn.ipk",
+      "sha256": "a3c3eec1f6ef819889350eba33d46bb1fc5d05b26a515b152f07b308ffd3259c"
     },
     "mips-3.4": {
-      "file": "awg-manager_2.21.4-mod1.56b_mips-3.4-kn.ipk",
-      "sha256": "0920b1b61910e9f5edcc086e9d516fa4237e9833888e3ccbb90a790b6d14cae8"
+      "file": "awg-manager_2.21.4-mod1.57b_mips-3.4-kn.ipk",
+      "sha256": "d33b9317d00faa466406ea002405ef69aa94dbc3d28b8599e7f7891aa79bd47b"
     },
     "aarch64-3.10.lite": {
-      "file": "awg-manager_2.21.4-mod1.56b.lite_aarch64-3.10-kn.ipk",
-      "sha256": "2b7de6c53550bfe6b0631505b7f2d1b4b5b40d957a68cfbfe55a2ff956f30529"
+      "file": "awg-manager_2.21.4-mod1.57b.lite_aarch64-3.10-kn.ipk",
+      "sha256": "eb13dc91e35b11759b550d45ba55364f93d21b4dc64b73c7e4fa952bc3ac05d7"
     },
     "mipsel-3.4.lite": {
-      "file": "awg-manager_2.21.4-mod1.56b.lite_mipsel-3.4-kn.ipk",
-      "sha256": "1051982e1401c887730308a99382b4cde5c19bae7b1573db9366cc48f2cea692"
+      "file": "awg-manager_2.21.4-mod1.57b.lite_mipsel-3.4-kn.ipk",
+      "sha256": "36d7adbe798c098bdbcac431a9a07b210a4d44b8792d8fd41df9ea5d4d8aaaad"
     }
   }
 }
